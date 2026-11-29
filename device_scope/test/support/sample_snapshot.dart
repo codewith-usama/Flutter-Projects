@@ -1,0 +1,76 @@
+import 'package:device_scope/core/models/device_value.dart';
+import 'package:device_scope/features/device/domain/device_snapshot.dart';
+
+DeviceSnapshot sampleSnapshot() => DeviceSnapshot(
+  capturedAt: DateTime.utc(2026, 9, 19, 12),
+  system: const SystemInfo(
+    manufacturer: DeviceValue.available('Google'),
+    model: DeviceValue.available('Pixel Test'),
+    device: DeviceValue.available('test_device'),
+    androidVersion: DeviceValue.available('16'),
+    apiLevel: DeviceValue.available(36),
+    securityPatch: DeviceValue.available('2026-09-05'),
+    buildType: DeviceValue.available('user'),
+    buildTags: DeviceValue.available('DO_NOT_LEAK_SERIAL'),
+    locale: DeviceValue.available('en-US'),
+    timeZone: DeviceValue.available('Etc/UTC'),
+    abis64: DeviceValue.available(['arm64-v8a']),
+    abis32: DeviceValue.available([]),
+  ),
+  display: const DisplayInfo(
+    physicalWidthPixels: DeviceValue.available(1080),
+    physicalHeightPixels: DeviceValue.available(2400),
+    windowWidthPixels: DeviceValue.available(1080),
+    windowHeightPixels: DeviceValue.available(2200),
+    windowWidthDp: DeviceValue.available(393),
+    windowHeightDp: DeviceValue.available(800),
+    density: DeviceValue.available(2.75),
+    densityDpi: DeviceValue.available(440),
+    refreshRates: DeviceValue.available([60, 120]),
+    fontScale: DeviceValue.available(1),
+    orientation: DeviceValue.available('Portrait'),
+  ),
+  memory: const MemoryInfo(
+    totalBytes: DeviceValue.available(8589934592),
+    availableBytes: DeviceValue.available(3221225472),
+    lowMemory: DeviceValue.available(false),
+  ),
+  storage: const StorageInfo(
+    totalBytes: DeviceValue.available(137438953472),
+    availableBytes: DeviceValue.available(68719476736),
+    scope: DeviceValue.available('App-accessible internal storage volume'),
+  ),
+  battery: const BatteryInfo(
+    levelPercent: DeviceValue.available(74),
+    status: DeviceValue.available('Discharging'),
+    thermalStatus: DeviceValue.available('None'),
+  ),
+  capabilities: const CapabilityInfo(
+    camera: DeviceValue.available(true),
+    bluetooth: DeviceValue.available(true),
+    bluetoothLe: DeviceValue.available(true),
+    nfc: DeviceValue.available(true),
+    gps: DeviceValue.available(true),
+  ),
+  sensors: const [
+    SensorInfo(
+      name: 'Test accelerometer',
+      type: 'android.sensor.accelerometer',
+      vendor: 'Test vendor',
+      version: 1,
+      maximumRange: 20,
+      resolution: 0.01,
+      powerMilliamp: 0.2,
+    ),
+  ],
+  app: const AppInfo(
+    name: DeviceValue.available('DeviceScope'),
+    packageName: DeviceValue.available('secret.package.sentinel'),
+    versionName: DeviceValue.available('1.0.0'),
+    versionCode: DeviceValue.available(1),
+    targetSdk: DeviceValue.available(36),
+    firstInstallMillis: DeviceValue.available(1789819200000),
+    lastUpdateMillis: DeviceValue.available(1789819200000),
+    debug: DeviceValue.available(false),
+  ),
+);

@@ -34,3 +34,17 @@
 <p align="left">
 <a href="https://twitter.com/codewith_usama" target="blank"><img align="center" src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/twitter.svg" alt="codewith_usama" height="30" width="40" /></a>
 <a href="https://linkedin.com/in/codewithusama" target="blank"><img align="center" src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/linked-in-alt.svg" alt="codewithusama" height="30" width="40" /></a>
+
+## Projects in this repository
+
+| Project | Summary |
+|---|---|
+| [netpulse](./netpulse) | Privacy-conscious Android network diagnostics toolkit |
+| [_20q](./_20q) | Offline Twenty Questions game (Riverpod, Drift/SQLite, go_router) |
+| [expiry_box](./expiry_box) | Local-first tracker for document expiries, warranties, renewals and subscriptions |
+| [device_scope](./device_scope) | Privacy-conscious Android device information inspector |
+| [http_pocket](./http_pocket) | Privacy-first REST API client for Android |
+| [split_mate](./split_mate) | Offline group-expense splitter with deterministic settlements |
+| [universal_file_workspace](./universal_file_workspace) | FileWorkbench: local-only workspace for PDF, image and text files |
+
+Each folder is a standalone Flutter project: `cd <folder> && flutter pub get && flutter run`.
