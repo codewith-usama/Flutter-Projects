@@ -16,7 +16,7 @@ class MindMeter extends StatelessWidget {
   final int maxTurns;
 
   static (String, Color) describe(double confidence) => switch (confidence) {
-    < 0.2 => ('Scanning your mind…', const Color(0xFF8A93A6)),
+    < 0.2 => ('Scanning…', const Color(0xFF8A93A6)),
     < 0.5 => ('Getting warmer', const Color(0xFFFFC857)),
     < 0.85 => ('Almost there!', const Color(0xFFE9724C)),
     _ => ('Got it!', const Color(0xFF3BB273)),
