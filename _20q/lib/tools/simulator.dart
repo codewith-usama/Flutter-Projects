@@ -69,6 +69,7 @@ class EngineSimulator {
         entities: entities,
         properties: properties,
         config: config,
+        random: math.Random(seed * 1000 + target.id),
       );
       var action = engine.startGame(id: 'simulation-${target.id}');
       var success = false;

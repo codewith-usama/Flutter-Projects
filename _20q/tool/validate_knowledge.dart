@@ -1,12 +1,14 @@
-import 'package:_20q/data/seed_knowledge.dart';
 import 'package:_20q/tools/knowledge_validator.dart';
+
+import 'src/bundle_loader.dart';
 
 // ignore_for_file: avoid_print
 
-void main() {
+void main(List<String> arguments) {
+  final knowledge = loadBundle(arguments);
   final report = const KnowledgeValidator().validate(
-    entities: SeedKnowledge.entities,
-    properties: SeedKnowledge.properties,
+    entities: knowledge.entities,
+    properties: knowledge.properties,
   );
   print('Knowledge Base Validation');
   print('Entities: ${report.entityCount}');

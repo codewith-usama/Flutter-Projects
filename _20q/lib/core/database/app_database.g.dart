@@ -3,6 +3,213 @@
 part of 'app_database.dart';
 
 // ignore_for_file: type=lint
+class $AppMetaTable extends AppMeta with TableInfo<$AppMetaTable, AppMetaData> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $AppMetaTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _keyMeta = const VerificationMeta('key');
+  @override
+  late final GeneratedColumn<String> key = GeneratedColumn<String>(
+    'key',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _valueMeta = const VerificationMeta('value');
+  @override
+  late final GeneratedColumn<String> value = GeneratedColumn<String>(
+    'value',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [key, value];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'app_meta';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<AppMetaData> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('key')) {
+      context.handle(
+        _keyMeta,
+        key.isAcceptableOrUnknown(data['key']!, _keyMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_keyMeta);
+    }
+    if (data.containsKey('value')) {
+      context.handle(
+        _valueMeta,
+        value.isAcceptableOrUnknown(data['value']!, _valueMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_valueMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {key};
+  @override
+  AppMetaData map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return AppMetaData(
+      key: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}key'],
+      )!,
+      value: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}value'],
+      )!,
+    );
+  }
+
+  @override
+  $AppMetaTable createAlias(String alias) {
+    return $AppMetaTable(attachedDatabase, alias);
+  }
+}
+
+class AppMetaData extends DataClass implements Insertable<AppMetaData> {
+  final String key;
+  final String value;
+  const AppMetaData({required this.key, required this.value});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['key'] = Variable<String>(key);
+    map['value'] = Variable<String>(value);
+    return map;
+  }
+
+  AppMetaCompanion toCompanion(bool nullToAbsent) {
+    return AppMetaCompanion(key: Value(key), value: Value(value));
+  }
+
+  factory AppMetaData.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return AppMetaData(
+      key: serializer.fromJson<String>(json['key']),
+      value: serializer.fromJson<String>(json['value']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'key': serializer.toJson<String>(key),
+      'value': serializer.toJson<String>(value),
+    };
+  }
+
+  AppMetaData copyWith({String? key, String? value}) =>
+      AppMetaData(key: key ?? this.key, value: value ?? this.value);
+  AppMetaData copyWithCompanion(AppMetaCompanion data) {
+    return AppMetaData(
+      key: data.key.present ? data.key.value : this.key,
+      value: data.value.present ? data.value.value : this.value,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('AppMetaData(')
+          ..write('key: $key, ')
+          ..write('value: $value')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(key, value);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is AppMetaData &&
+          other.key == this.key &&
+          other.value == this.value);
+}
+
+class AppMetaCompanion extends UpdateCompanion<AppMetaData> {
+  final Value<String> key;
+  final Value<String> value;
+  final Value<int> rowid;
+  const AppMetaCompanion({
+    this.key = const Value.absent(),
+    this.value = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  AppMetaCompanion.insert({
+    required String key,
+    required String value,
+    this.rowid = const Value.absent(),
+  }) : key = Value(key),
+       value = Value(value);
+  static Insertable<AppMetaData> custom({
+    Expression<String>? key,
+    Expression<String>? value,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (key != null) 'key': key,
+      if (value != null) 'value': value,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  AppMetaCompanion copyWith({
+    Value<String>? key,
+    Value<String>? value,
+    Value<int>? rowid,
+  }) {
+    return AppMetaCompanion(
+      key: key ?? this.key,
+      value: value ?? this.value,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (key.present) {
+      map['key'] = Variable<String>(key.value);
+    }
+    if (value.present) {
+      map['value'] = Variable<String>(value.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('AppMetaCompanion(')
+          ..write('key: $key, ')
+          ..write('value: $value, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 class $CategoriesTable extends Categories
     with TableInfo<$CategoriesTable, Category> {
   @override
@@ -280,6 +487,16 @@ class $KnowledgeEntitiesTable extends KnowledgeEntities
     ),
     defaultValue: const Constant(true),
   );
+  static const VerificationMeta _sourceMeta = const VerificationMeta('source');
+  @override
+  late final GeneratedColumn<String> source = GeneratedColumn<String>(
+    'source',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('seed'),
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -288,6 +505,7 @@ class $KnowledgeEntitiesTable extends KnowledgeEntities
     categoryId,
     popularity,
     enabled,
+    source,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -343,6 +561,12 @@ class $KnowledgeEntitiesTable extends KnowledgeEntities
         enabled.isAcceptableOrUnknown(data['enabled']!, _enabledMeta),
       );
     }
+    if (data.containsKey('source')) {
+      context.handle(
+        _sourceMeta,
+        source.isAcceptableOrUnknown(data['source']!, _sourceMeta),
+      );
+    }
     return context;
   }
 
@@ -376,6 +600,10 @@ class $KnowledgeEntitiesTable extends KnowledgeEntities
         DriftSqlType.bool,
         data['${effectivePrefix}enabled'],
       )!,
+      source: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}source'],
+      )!,
     );
   }
 
@@ -392,6 +620,10 @@ class DbEntity extends DataClass implements Insertable<DbEntity> {
   final String categoryId;
   final double popularity;
   final bool enabled;
+
+  /// Where the entity came from: seed, llm (generated knowledge base) or
+  /// learned (taught by a player).
+  final String source;
   const DbEntity({
     required this.id,
     required this.name,
@@ -399,6 +631,7 @@ class DbEntity extends DataClass implements Insertable<DbEntity> {
     required this.categoryId,
     required this.popularity,
     required this.enabled,
+    required this.source,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -409,6 +642,7 @@ class DbEntity extends DataClass implements Insertable<DbEntity> {
     map['category_id'] = Variable<String>(categoryId);
     map['popularity'] = Variable<double>(popularity);
     map['enabled'] = Variable<bool>(enabled);
+    map['source'] = Variable<String>(source);
     return map;
   }
 
@@ -420,6 +654,7 @@ class DbEntity extends DataClass implements Insertable<DbEntity> {
       categoryId: Value(categoryId),
       popularity: Value(popularity),
       enabled: Value(enabled),
+      source: Value(source),
     );
   }
 
@@ -435,6 +670,7 @@ class DbEntity extends DataClass implements Insertable<DbEntity> {
       categoryId: serializer.fromJson<String>(json['categoryId']),
       popularity: serializer.fromJson<double>(json['popularity']),
       enabled: serializer.fromJson<bool>(json['enabled']),
+      source: serializer.fromJson<String>(json['source']),
     );
   }
   @override
@@ -447,6 +683,7 @@ class DbEntity extends DataClass implements Insertable<DbEntity> {
       'categoryId': serializer.toJson<String>(categoryId),
       'popularity': serializer.toJson<double>(popularity),
       'enabled': serializer.toJson<bool>(enabled),
+      'source': serializer.toJson<String>(source),
     };
   }
 
@@ -457,6 +694,7 @@ class DbEntity extends DataClass implements Insertable<DbEntity> {
     String? categoryId,
     double? popularity,
     bool? enabled,
+    String? source,
   }) => DbEntity(
     id: id ?? this.id,
     name: name ?? this.name,
@@ -464,6 +702,7 @@ class DbEntity extends DataClass implements Insertable<DbEntity> {
     categoryId: categoryId ?? this.categoryId,
     popularity: popularity ?? this.popularity,
     enabled: enabled ?? this.enabled,
+    source: source ?? this.source,
   );
   DbEntity copyWithCompanion(KnowledgeEntitiesCompanion data) {
     return DbEntity(
@@ -479,6 +718,7 @@ class DbEntity extends DataClass implements Insertable<DbEntity> {
           ? data.popularity.value
           : this.popularity,
       enabled: data.enabled.present ? data.enabled.value : this.enabled,
+      source: data.source.present ? data.source.value : this.source,
     );
   }
 
@@ -490,14 +730,22 @@ class DbEntity extends DataClass implements Insertable<DbEntity> {
           ..write('normalizedName: $normalizedName, ')
           ..write('categoryId: $categoryId, ')
           ..write('popularity: $popularity, ')
-          ..write('enabled: $enabled')
+          ..write('enabled: $enabled, ')
+          ..write('source: $source')
           ..write(')'))
         .toString();
   }
 
   @override
-  int get hashCode =>
-      Object.hash(id, name, normalizedName, categoryId, popularity, enabled);
+  int get hashCode => Object.hash(
+    id,
+    name,
+    normalizedName,
+    categoryId,
+    popularity,
+    enabled,
+    source,
+  );
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -507,7 +755,8 @@ class DbEntity extends DataClass implements Insertable<DbEntity> {
           other.normalizedName == this.normalizedName &&
           other.categoryId == this.categoryId &&
           other.popularity == this.popularity &&
-          other.enabled == this.enabled);
+          other.enabled == this.enabled &&
+          other.source == this.source);
 }
 
 class KnowledgeEntitiesCompanion extends UpdateCompanion<DbEntity> {
@@ -517,6 +766,7 @@ class KnowledgeEntitiesCompanion extends UpdateCompanion<DbEntity> {
   final Value<String> categoryId;
   final Value<double> popularity;
   final Value<bool> enabled;
+  final Value<String> source;
   const KnowledgeEntitiesCompanion({
     this.id = const Value.absent(),
     this.name = const Value.absent(),
@@ -524,6 +774,7 @@ class KnowledgeEntitiesCompanion extends UpdateCompanion<DbEntity> {
     this.categoryId = const Value.absent(),
     this.popularity = const Value.absent(),
     this.enabled = const Value.absent(),
+    this.source = const Value.absent(),
   });
   KnowledgeEntitiesCompanion.insert({
     this.id = const Value.absent(),
@@ -532,6 +783,7 @@ class KnowledgeEntitiesCompanion extends UpdateCompanion<DbEntity> {
     required String categoryId,
     this.popularity = const Value.absent(),
     this.enabled = const Value.absent(),
+    this.source = const Value.absent(),
   }) : name = Value(name),
        normalizedName = Value(normalizedName),
        categoryId = Value(categoryId);
@@ -542,6 +794,7 @@ class KnowledgeEntitiesCompanion extends UpdateCompanion<DbEntity> {
     Expression<String>? categoryId,
     Expression<double>? popularity,
     Expression<bool>? enabled,
+    Expression<String>? source,
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
@@ -550,6 +803,7 @@ class KnowledgeEntitiesCompanion extends UpdateCompanion<DbEntity> {
       if (categoryId != null) 'category_id': categoryId,
       if (popularity != null) 'popularity': popularity,
       if (enabled != null) 'enabled': enabled,
+      if (source != null) 'source': source,
     });
   }
 
@@ -560,6 +814,7 @@ class KnowledgeEntitiesCompanion extends UpdateCompanion<DbEntity> {
     Value<String>? categoryId,
     Value<double>? popularity,
     Value<bool>? enabled,
+    Value<String>? source,
   }) {
     return KnowledgeEntitiesCompanion(
       id: id ?? this.id,
@@ -568,6 +823,7 @@ class KnowledgeEntitiesCompanion extends UpdateCompanion<DbEntity> {
       categoryId: categoryId ?? this.categoryId,
       popularity: popularity ?? this.popularity,
       enabled: enabled ?? this.enabled,
+      source: source ?? this.source,
     );
   }
 
@@ -592,6 +848,9 @@ class KnowledgeEntitiesCompanion extends UpdateCompanion<DbEntity> {
     if (enabled.present) {
       map['enabled'] = Variable<bool>(enabled.value);
     }
+    if (source.present) {
+      map['source'] = Variable<String>(source.value);
+    }
     return map;
   }
 
@@ -603,7 +862,8 @@ class KnowledgeEntitiesCompanion extends UpdateCompanion<DbEntity> {
           ..write('normalizedName: $normalizedName, ')
           ..write('categoryId: $categoryId, ')
           ..write('popularity: $popularity, ')
-          ..write('enabled: $enabled')
+          ..write('enabled: $enabled, ')
+          ..write('source: $source')
           ..write(')'))
         .toString();
   }
@@ -956,12 +1216,25 @@ class $EntityPropertiesTable extends EntityProperties
     requiredDuringInsert: false,
     defaultValue: const Constant(1),
   );
+  static const VerificationMeta _observationsMeta = const VerificationMeta(
+    'observations',
+  );
+  @override
+  late final GeneratedColumn<int> observations = GeneratedColumn<int>(
+    'observations',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
   @override
   List<GeneratedColumn> get $columns => [
     entityId,
     propertyId,
     probability,
     confidence,
+    observations,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -1008,6 +1281,15 @@ class $EntityPropertiesTable extends EntityProperties
         confidence.isAcceptableOrUnknown(data['confidence']!, _confidenceMeta),
       );
     }
+    if (data.containsKey('observations')) {
+      context.handle(
+        _observationsMeta,
+        observations.isAcceptableOrUnknown(
+          data['observations']!,
+          _observationsMeta,
+        ),
+      );
+    }
     return context;
   }
 
@@ -1033,6 +1315,10 @@ class $EntityPropertiesTable extends EntityProperties
         DriftSqlType.double,
         data['${effectivePrefix}confidence'],
       )!,
+      observations: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}observations'],
+      )!,
     );
   }
 
@@ -1047,11 +1333,15 @@ class EntityProperty extends DataClass implements Insertable<EntityProperty> {
   final int propertyId;
   final double probability;
   final double confidence;
+
+  /// Number of player answers folded into [probability].
+  final int observations;
   const EntityProperty({
     required this.entityId,
     required this.propertyId,
     required this.probability,
     required this.confidence,
+    required this.observations,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -1060,6 +1350,7 @@ class EntityProperty extends DataClass implements Insertable<EntityProperty> {
     map['property_id'] = Variable<int>(propertyId);
     map['probability'] = Variable<double>(probability);
     map['confidence'] = Variable<double>(confidence);
+    map['observations'] = Variable<int>(observations);
     return map;
   }
 
@@ -1069,6 +1360,7 @@ class EntityProperty extends DataClass implements Insertable<EntityProperty> {
       propertyId: Value(propertyId),
       probability: Value(probability),
       confidence: Value(confidence),
+      observations: Value(observations),
     );
   }
 
@@ -1082,6 +1374,7 @@ class EntityProperty extends DataClass implements Insertable<EntityProperty> {
       propertyId: serializer.fromJson<int>(json['propertyId']),
       probability: serializer.fromJson<double>(json['probability']),
       confidence: serializer.fromJson<double>(json['confidence']),
+      observations: serializer.fromJson<int>(json['observations']),
     );
   }
   @override
@@ -1092,6 +1385,7 @@ class EntityProperty extends DataClass implements Insertable<EntityProperty> {
       'propertyId': serializer.toJson<int>(propertyId),
       'probability': serializer.toJson<double>(probability),
       'confidence': serializer.toJson<double>(confidence),
+      'observations': serializer.toJson<int>(observations),
     };
   }
 
@@ -1100,11 +1394,13 @@ class EntityProperty extends DataClass implements Insertable<EntityProperty> {
     int? propertyId,
     double? probability,
     double? confidence,
+    int? observations,
   }) => EntityProperty(
     entityId: entityId ?? this.entityId,
     propertyId: propertyId ?? this.propertyId,
     probability: probability ?? this.probability,
     confidence: confidence ?? this.confidence,
+    observations: observations ?? this.observations,
   );
   EntityProperty copyWithCompanion(EntityPropertiesCompanion data) {
     return EntityProperty(
@@ -1118,6 +1414,9 @@ class EntityProperty extends DataClass implements Insertable<EntityProperty> {
       confidence: data.confidence.present
           ? data.confidence.value
           : this.confidence,
+      observations: data.observations.present
+          ? data.observations.value
+          : this.observations,
     );
   }
 
@@ -1127,14 +1426,15 @@ class EntityProperty extends DataClass implements Insertable<EntityProperty> {
           ..write('entityId: $entityId, ')
           ..write('propertyId: $propertyId, ')
           ..write('probability: $probability, ')
-          ..write('confidence: $confidence')
+          ..write('confidence: $confidence, ')
+          ..write('observations: $observations')
           ..write(')'))
         .toString();
   }
 
   @override
   int get hashCode =>
-      Object.hash(entityId, propertyId, probability, confidence);
+      Object.hash(entityId, propertyId, probability, confidence, observations);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -1142,7 +1442,8 @@ class EntityProperty extends DataClass implements Insertable<EntityProperty> {
           other.entityId == this.entityId &&
           other.propertyId == this.propertyId &&
           other.probability == this.probability &&
-          other.confidence == this.confidence);
+          other.confidence == this.confidence &&
+          other.observations == this.observations);
 }
 
 class EntityPropertiesCompanion extends UpdateCompanion<EntityProperty> {
@@ -1150,12 +1451,14 @@ class EntityPropertiesCompanion extends UpdateCompanion<EntityProperty> {
   final Value<int> propertyId;
   final Value<double> probability;
   final Value<double> confidence;
+  final Value<int> observations;
   final Value<int> rowid;
   const EntityPropertiesCompanion({
     this.entityId = const Value.absent(),
     this.propertyId = const Value.absent(),
     this.probability = const Value.absent(),
     this.confidence = const Value.absent(),
+    this.observations = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   EntityPropertiesCompanion.insert({
@@ -1163,6 +1466,7 @@ class EntityPropertiesCompanion extends UpdateCompanion<EntityProperty> {
     required int propertyId,
     required double probability,
     this.confidence = const Value.absent(),
+    this.observations = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : entityId = Value(entityId),
        propertyId = Value(propertyId),
@@ -1172,6 +1476,7 @@ class EntityPropertiesCompanion extends UpdateCompanion<EntityProperty> {
     Expression<int>? propertyId,
     Expression<double>? probability,
     Expression<double>? confidence,
+    Expression<int>? observations,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -1179,6 +1484,7 @@ class EntityPropertiesCompanion extends UpdateCompanion<EntityProperty> {
       if (propertyId != null) 'property_id': propertyId,
       if (probability != null) 'probability': probability,
       if (confidence != null) 'confidence': confidence,
+      if (observations != null) 'observations': observations,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -1188,6 +1494,7 @@ class EntityPropertiesCompanion extends UpdateCompanion<EntityProperty> {
     Value<int>? propertyId,
     Value<double>? probability,
     Value<double>? confidence,
+    Value<int>? observations,
     Value<int>? rowid,
   }) {
     return EntityPropertiesCompanion(
@@ -1195,6 +1502,7 @@ class EntityPropertiesCompanion extends UpdateCompanion<EntityProperty> {
       propertyId: propertyId ?? this.propertyId,
       probability: probability ?? this.probability,
       confidence: confidence ?? this.confidence,
+      observations: observations ?? this.observations,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -1214,6 +1522,9 @@ class EntityPropertiesCompanion extends UpdateCompanion<EntityProperty> {
     if (confidence.present) {
       map['confidence'] = Variable<double>(confidence.value);
     }
+    if (observations.present) {
+      map['observations'] = Variable<int>(observations.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -1227,6 +1538,7 @@ class EntityPropertiesCompanion extends UpdateCompanion<EntityProperty> {
           ..write('propertyId: $propertyId, ')
           ..write('probability: $probability, ')
           ..write('confidence: $confidence, ')
+          ..write('observations: $observations, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -2486,6 +2798,7 @@ class UnknownEntitiesCompanion extends UpdateCompanion<UnknownEntity> {
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
+  late final $AppMetaTable appMeta = $AppMetaTable(this);
   late final $CategoriesTable categories = $CategoriesTable(this);
   late final $KnowledgeEntitiesTable knowledgeEntities =
       $KnowledgeEntitiesTable(this);
@@ -2506,6 +2819,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
   @override
   List<DatabaseSchemaEntity> get allSchemaEntities => [
+    appMeta,
     categories,
     knowledgeEntities,
     knowledgeProperties,
@@ -2516,6 +2830,139 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   ];
 }
 
+typedef $$AppMetaTableCreateCompanionBuilder =
+    AppMetaCompanion Function({
+      required String key,
+      required String value,
+      Value<int> rowid,
+    });
+typedef $$AppMetaTableUpdateCompanionBuilder =
+    AppMetaCompanion Function({
+      Value<String> key,
+      Value<String> value,
+      Value<int> rowid,
+    });
+
+class $$AppMetaTableFilterComposer
+    extends Composer<_$AppDatabase, $AppMetaTable> {
+  $$AppMetaTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get key => $composableBuilder(
+    column: $table.key,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get value => $composableBuilder(
+    column: $table.value,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$AppMetaTableOrderingComposer
+    extends Composer<_$AppDatabase, $AppMetaTable> {
+  $$AppMetaTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get key => $composableBuilder(
+    column: $table.key,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get value => $composableBuilder(
+    column: $table.value,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$AppMetaTableAnnotationComposer
+    extends Composer<_$AppDatabase, $AppMetaTable> {
+  $$AppMetaTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get key =>
+      $composableBuilder(column: $table.key, builder: (column) => column);
+
+  GeneratedColumn<String> get value =>
+      $composableBuilder(column: $table.value, builder: (column) => column);
+}
+
+class $$AppMetaTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $AppMetaTable,
+          AppMetaData,
+          $$AppMetaTableFilterComposer,
+          $$AppMetaTableOrderingComposer,
+          $$AppMetaTableAnnotationComposer,
+          $$AppMetaTableCreateCompanionBuilder,
+          $$AppMetaTableUpdateCompanionBuilder,
+          (
+            AppMetaData,
+            BaseReferences<_$AppDatabase, $AppMetaTable, AppMetaData>,
+          ),
+          AppMetaData,
+          PrefetchHooks Function()
+        > {
+  $$AppMetaTableTableManager(_$AppDatabase db, $AppMetaTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$AppMetaTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$AppMetaTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$AppMetaTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> key = const Value.absent(),
+                Value<String> value = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => AppMetaCompanion(key: key, value: value, rowid: rowid),
+          createCompanionCallback:
+              ({
+                required String key,
+                required String value,
+                Value<int> rowid = const Value.absent(),
+              }) =>
+                  AppMetaCompanion.insert(key: key, value: value, rowid: rowid),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$AppMetaTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $AppMetaTable,
+      AppMetaData,
+      $$AppMetaTableFilterComposer,
+      $$AppMetaTableOrderingComposer,
+      $$AppMetaTableAnnotationComposer,
+      $$AppMetaTableCreateCompanionBuilder,
+      $$AppMetaTableUpdateCompanionBuilder,
+      (AppMetaData, BaseReferences<_$AppDatabase, $AppMetaTable, AppMetaData>),
+      AppMetaData,
+      PrefetchHooks Function()
+    >;
 typedef $$CategoriesTableCreateCompanionBuilder =
     CategoriesCompanion Function({
       required String id,
@@ -2654,6 +3101,7 @@ typedef $$KnowledgeEntitiesTableCreateCompanionBuilder =
       required String categoryId,
       Value<double> popularity,
       Value<bool> enabled,
+      Value<String> source,
     });
 typedef $$KnowledgeEntitiesTableUpdateCompanionBuilder =
     KnowledgeEntitiesCompanion Function({
@@ -2663,6 +3111,7 @@ typedef $$KnowledgeEntitiesTableUpdateCompanionBuilder =
       Value<String> categoryId,
       Value<double> popularity,
       Value<bool> enabled,
+      Value<String> source,
     });
 
 class $$KnowledgeEntitiesTableFilterComposer
@@ -2701,6 +3150,11 @@ class $$KnowledgeEntitiesTableFilterComposer
 
   ColumnFilters<bool> get enabled => $composableBuilder(
     column: $table.enabled,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get source => $composableBuilder(
+    column: $table.source,
     builder: (column) => ColumnFilters(column),
   );
 }
@@ -2743,6 +3197,11 @@ class $$KnowledgeEntitiesTableOrderingComposer
     column: $table.enabled,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<String> get source => $composableBuilder(
+    column: $table.source,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$KnowledgeEntitiesTableAnnotationComposer
@@ -2777,6 +3236,9 @@ class $$KnowledgeEntitiesTableAnnotationComposer
 
   GeneratedColumn<bool> get enabled =>
       $composableBuilder(column: $table.enabled, builder: (column) => column);
+
+  GeneratedColumn<String> get source =>
+      $composableBuilder(column: $table.source, builder: (column) => column);
 }
 
 class $$KnowledgeEntitiesTableTableManager
@@ -2821,6 +3283,7 @@ class $$KnowledgeEntitiesTableTableManager
                 Value<String> categoryId = const Value.absent(),
                 Value<double> popularity = const Value.absent(),
                 Value<bool> enabled = const Value.absent(),
+                Value<String> source = const Value.absent(),
               }) => KnowledgeEntitiesCompanion(
                 id: id,
                 name: name,
@@ -2828,6 +3291,7 @@ class $$KnowledgeEntitiesTableTableManager
                 categoryId: categoryId,
                 popularity: popularity,
                 enabled: enabled,
+                source: source,
               ),
           createCompanionCallback:
               ({
@@ -2837,6 +3301,7 @@ class $$KnowledgeEntitiesTableTableManager
                 required String categoryId,
                 Value<double> popularity = const Value.absent(),
                 Value<bool> enabled = const Value.absent(),
+                Value<String> source = const Value.absent(),
               }) => KnowledgeEntitiesCompanion.insert(
                 id: id,
                 name: name,
@@ -2844,6 +3309,7 @@ class $$KnowledgeEntitiesTableTableManager
                 categoryId: categoryId,
                 popularity: popularity,
                 enabled: enabled,
+                source: source,
               ),
           withReferenceMapper: (p0) => p0
               .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
@@ -3063,6 +3529,7 @@ typedef $$EntityPropertiesTableCreateCompanionBuilder =
       required int propertyId,
       required double probability,
       Value<double> confidence,
+      Value<int> observations,
       Value<int> rowid,
     });
 typedef $$EntityPropertiesTableUpdateCompanionBuilder =
@@ -3071,6 +3538,7 @@ typedef $$EntityPropertiesTableUpdateCompanionBuilder =
       Value<int> propertyId,
       Value<double> probability,
       Value<double> confidence,
+      Value<int> observations,
       Value<int> rowid,
     });
 
@@ -3100,6 +3568,11 @@ class $$EntityPropertiesTableFilterComposer
 
   ColumnFilters<double> get confidence => $composableBuilder(
     column: $table.confidence,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get observations => $composableBuilder(
+    column: $table.observations,
     builder: (column) => ColumnFilters(column),
   );
 }
@@ -3132,6 +3605,11 @@ class $$EntityPropertiesTableOrderingComposer
     column: $table.confidence,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<int> get observations => $composableBuilder(
+    column: $table.observations,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$EntityPropertiesTableAnnotationComposer
@@ -3158,6 +3636,11 @@ class $$EntityPropertiesTableAnnotationComposer
 
   GeneratedColumn<double> get confidence => $composableBuilder(
     column: $table.confidence,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get observations => $composableBuilder(
+    column: $table.observations,
     builder: (column) => column,
   );
 }
@@ -3203,12 +3686,14 @@ class $$EntityPropertiesTableTableManager
                 Value<int> propertyId = const Value.absent(),
                 Value<double> probability = const Value.absent(),
                 Value<double> confidence = const Value.absent(),
+                Value<int> observations = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => EntityPropertiesCompanion(
                 entityId: entityId,
                 propertyId: propertyId,
                 probability: probability,
                 confidence: confidence,
+                observations: observations,
                 rowid: rowid,
               ),
           createCompanionCallback:
@@ -3217,12 +3702,14 @@ class $$EntityPropertiesTableTableManager
                 required int propertyId,
                 required double probability,
                 Value<double> confidence = const Value.absent(),
+                Value<int> observations = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => EntityPropertiesCompanion.insert(
                 entityId: entityId,
                 propertyId: propertyId,
                 probability: probability,
                 confidence: confidence,
+                observations: observations,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
@@ -3916,6 +4403,8 @@ typedef $$UnknownEntitiesTableProcessedTableManager =
 class $AppDatabaseManager {
   final _$AppDatabase _db;
   $AppDatabaseManager(this._db);
+  $$AppMetaTableTableManager get appMeta =>
+      $$AppMetaTableTableManager(_db, _db.appMeta);
   $$CategoriesTableTableManager get categories =>
       $$CategoriesTableTableManager(_db, _db.categories);
   $$KnowledgeEntitiesTableTableManager get knowledgeEntities =>

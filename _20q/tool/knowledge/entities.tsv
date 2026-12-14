@@ -1,0 +1,599 @@
+# name	category
+Lion	animal
+Tiger	animal
+Leopard	animal
+Cheetah	animal
+Jaguar	animal
+Dog	animal
+Wolf	animal
+Fox	animal
+Giant Panda	animal
+Polar Bear	animal
+Elephant	animal
+Giraffe	animal
+Kangaroo	animal
+Koala	animal
+Chimpanzee	animal
+Eagle	animal
+Falcon	animal
+Penguin	animal
+Owl	animal
+Shark	animal
+Dolphin	animal
+Blue Whale	animal
+Crocodile	animal
+Cobra	animal
+Butterfly	animal
+Cat	animal
+Horse	animal
+Cow	animal
+Goat	animal
+Sheep	animal
+Pig	animal
+Chicken	animal
+Duck	animal
+Rabbit	animal
+Mouse	animal
+Rat	animal
+Squirrel	animal
+Hamster	animal
+Camel	animal
+Donkey	animal
+Zebra	animal
+Hippopotamus	animal
+Rhinoceros	animal
+Gorilla	animal
+Orangutan	animal
+Monkey	animal
+Brown Bear	animal
+Deer	animal
+Moose	animal
+Bat	animal
+Hedgehog	animal
+Raccoon	animal
+Skunk	animal
+Sloth	animal
+Armadillo	animal
+Otter	animal
+Beaver	animal
+Seal	animal
+Walrus	animal
+Octopus	animal
+Jellyfish	animal
+Starfish	animal
+Crab	animal
+Lobster	animal
+Shrimp	animal
+Goldfish	animal
+Salmon	animal
+Tuna	animal
+Seahorse	animal
+Sea Turtle	animal
+Tortoise	animal
+Frog	animal
+Snake	animal
+Lizard	animal
+Chameleon	animal
+Alligator	animal
+Parrot	animal
+Peacock	animal
+Pigeon	animal
+Crow	animal
+Swan	animal
+Flamingo	animal
+Ostrich	animal
+Hummingbird	animal
+Bee	animal
+Ant	animal
+Spider	animal
+Scorpion	animal
+Mosquito	animal
+Ladybug	animal
+Snail	animal
+Hyena	animal
+Meerkat	animal
+Llama	animal
+Bull	animal
+Rose	plant
+Sunflower	plant
+Cactus	plant
+Oak Tree	plant
+Bamboo	plant
+Tulip	plant
+Lotus	plant
+Lily	plant
+Daisy	plant
+Jasmine	plant
+Palm Tree	plant
+Pine Tree	plant
+Maple Tree	plant
+Mango Tree	plant
+Banyan Tree	plant
+Coconut Tree	plant
+Grass	plant
+Moss	plant
+Fern	plant
+Venus Flytrap	plant
+Aloe Vera	plant
+Mushroom	plant
+Seaweed	plant
+Ivy	plant
+Lavender	plant
+Cotton Plant	plant
+Wheat	plant
+Pizza	food
+Burger	food
+Sandwich	food
+Pasta	food
+Biryani	food
+Sushi	food
+Apple	food
+Banana	food
+Orange	food
+Carrot	food
+Ice Cream	food
+Chocolate	food
+Cake	food
+Coffee	food
+Tea	food
+Mango	food
+Grapes	food
+Strawberry	food
+Watermelon	food
+Pineapple	food
+Lemon	food
+Cherry	food
+Peach	food
+Pear	food
+Coconut	food
+Pomegranate	food
+Kiwi	food
+Avocado	food
+Tomato	food
+Potato	food
+Onion	food
+Garlic	food
+Broccoli	food
+Cucumber	food
+Spinach	food
+Corn	food
+Peas	food
+Eggplant	food
+Chili Pepper	food
+Bread	food
+Rice	food
+Egg	food
+Cheese	food
+Milk	food
+Butter	food
+Yogurt	food
+Honey	food
+Salt	food
+Sugar	food
+Noodles	food
+Fried Rice	food
+Dumplings	food
+Ramen	food
+Tacos	food
+Burrito	food
+Hot Dog	food
+French Fries	food
+Fried Chicken	food
+Steak	food
+Kebab	food
+Samosa	food
+Pakora	food
+Naan	food
+Paratha	food
+Nihari	food
+Haleem	food
+Karahi	food
+Chicken Tikka	food
+Daal	food
+Halwa	food
+Gulab Jamun	food
+Jalebi	food
+Kheer	food
+Lassi	food
+Chai	food
+Donut	food
+Cookie	food
+Pancake	food
+Waffle	food
+Croissant	food
+Popcorn	food
+Candy	food
+Lollipop	food
+Soup	food
+Salad	food
+Omelette	food
+Cereal	food
+Peanut Butter	food
+Orange Juice	food
+Soda	food
+Water	food
+Smoothie	food
+Hot Chocolate	food
+Mint	food
+Pen	object
+Chair	object
+Lamp	object
+Pencil	object
+Book	object
+Notebook	object
+Scissors	object
+Knife	object
+Fork	object
+Spoon	object
+Plate	object
+Cup	object
+Bottle	object
+Bag	object
+Backpack	object
+Wallet	object
+Key	object
+Lock	object
+Umbrella	object
+Mirror	object
+Clock	object
+Watch	object
+Glasses	object
+Hat	object
+Shoe	object
+Shirt	object
+Jacket	object
+Ring	object
+Necklace	object
+Table	object
+Bed	object
+Sofa	object
+Door	object
+Window	object
+Pillow	object
+Blanket	object
+Candle	object
+Toothbrush	object
+Soap	object
+Towel	object
+Comb	object
+Broom	object
+Bucket	object
+Hammer	object
+Screwdriver	object
+Ladder	object
+Rope	object
+Ball	object
+Kite	object
+Doll	object
+Teddy Bear	object
+Guitar	object
+Piano	object
+Drum	object
+Flute	object
+Violin	object
+Balloon	object
+Coin	object
+Paper	object
+Brick	object
+Box	object
+Basket	object
+Tent	object
+Flag	object
+Trophy	object
+Map	object
+Globe	object
+Sword	object
+Shield	object
+Crown	object
+Smartphone	technology
+Laptop	technology
+Desktop Computer	technology
+Tablet	technology
+Smartwatch	technology
+Digital Camera	technology
+Television	technology
+Printer	technology
+Headphones	technology
+Radio	technology
+Refrigerator	technology
+Microwave Oven	technology
+Washing Machine	technology
+Air Conditioner	technology
+Ceiling Fan	technology
+Vacuum Cleaner	technology
+Toaster	technology
+Electric Kettle	technology
+Blender	technology
+Hair Dryer	technology
+Iron	technology
+Light Bulb	technology
+Calculator	technology
+Keyboard	technology
+Computer Mouse	technology
+Speaker	technology
+Microphone	technology
+Video Game Console	technology
+Router	technology
+Remote Control	technology
+Flashlight	technology
+Drone	technology
+Robot	technology
+Projector	technology
+Electric Heater	technology
+Electric Guitar	technology
+Solar Panel	technology
+Battery	technology
+Charger	technology
+Electric Oven	technology
+Car	vehicle
+Truck	vehicle
+Motorcycle	vehicle
+Bicycle	vehicle
+Bus	vehicle
+Train	vehicle
+Airplane	vehicle
+Helicopter	vehicle
+Boat	vehicle
+Ship	vehicle
+Rickshaw	vehicle
+Scooter	vehicle
+Taxi	vehicle
+Ambulance	vehicle
+Fire Truck	vehicle
+Police Car	vehicle
+Tractor	vehicle
+Submarine	vehicle
+Rocket	vehicle
+Hot Air Balloon	vehicle
+Skateboard	vehicle
+Tank	vehicle
+Sailboat	vehicle
+Canoe	vehicle
+Jet Ski	vehicle
+Tram	vehicle
+Cable Car	vehicle
+Van	vehicle
+Bulldozer	vehicle
+Space Shuttle	vehicle
+Karachi	place
+Lahore	place
+Islamabad	place
+New York City	place
+Chicago	place
+Los Angeles	place
+London	place
+Paris	place
+Tokyo	place
+Pakistan	place
+United States	place
+Japan	place
+Mount Everest	place
+Indus River	place
+Nile River	place
+Peshawar	place
+Quetta	place
+Multan	place
+Dubai	place
+Mecca	place
+Istanbul	place
+Beijing	place
+Shanghai	place
+Delhi	place
+Mumbai	place
+Singapore	place
+Sydney	place
+Moscow	place
+Rome	place
+Berlin	place
+Madrid	place
+Cairo	place
+Rio de Janeiro	place
+Toronto	place
+Las Vegas	place
+Hong Kong	place
+Bangkok	place
+China	place
+India	place
+United Kingdom	place
+France	place
+Germany	place
+Italy	place
+Saudi Arabia	place
+Turkey	place
+Egypt	place
+Brazil	place
+Canada	place
+Australia	place
+Russia	place
+Mexico	place
+Spain	place
+South Korea	place
+Iran	place
+Afghanistan	place
+Bangladesh	place
+Indonesia	place
+Nigeria	place
+South Africa	place
+Argentina	place
+K2	place
+Amazon River	place
+Sahara Desert	place
+Pacific Ocean	place
+Atlantic Ocean	place
+Antarctica	place
+Great Wall of China	place
+Eiffel Tower	place
+Taj Mahal	place
+Statue of Liberty	place
+Pyramids of Giza	place
+Badshahi Mosque	place
+Faisal Mosque	place
+Minar-e-Pakistan	place
+Burj Khalifa	place
+Colosseum	place
+Grand Canyon	place
+Niagara Falls	place
+Hawaii	place
+Maldives	place
+Swat Valley	place
+Hunza Valley	place
+Lake Baikal	place
+Albert Einstein	person
+William Shakespeare	person
+Quaid-e-Azam	person
+Isaac Newton	person
+Marie Curie	person
+Nikola Tesla	person
+Thomas Edison	person
+Charles Darwin	person
+Stephen Hawking	person
+Leonardo da Vinci	person
+Pablo Picasso	person
+Vincent van Gogh	person
+Allama Iqbal	person
+Abdul Sattar Edhi	person
+Malala Yousafzai	person
+Imran Khan	person
+Wasim Akram	person
+Babar Azam	person
+Nusrat Fateh Ali Khan	person
+Abdul Qadeer Khan	person
+Benazir Bhutto	person
+Mahatma Gandhi	person
+Nelson Mandela	person
+Abraham Lincoln	person
+George Washington	person
+Napoleon Bonaparte	person
+Winston Churchill	person
+Queen Elizabeth II	person
+Cleopatra	person
+Alexander the Great	person
+Genghis Khan	person
+Martin Luther King Jr.	person
+Barack Obama	person
+Donald Trump	person
+Elon Musk	person
+Bill Gates	person
+Steve Jobs	person
+Mark Zuckerberg	person
+Cristiano Ronaldo	person
+Lionel Messi	person
+Muhammad Ali	person
+Michael Jordan	person
+Sachin Tendulkar	person
+Usain Bolt	person
+Serena Williams	person
+Michael Jackson	person
+Taylor Swift	person
+Shah Rukh Khan	person
+Tom Cruise	person
+Charlie Chaplin	person
+Mozart	person
+J. K. Rowling	person
+Football	sport
+Cricket	sport
+Basketball	sport
+Tennis	sport
+Hockey	sport
+Swimming	sport
+Boxing	sport
+Golf	sport
+Badminton	sport
+Baseball	sport
+Volleyball	sport
+Table Tennis	sport
+Rugby	sport
+American Football	sport
+Ice Hockey	sport
+Squash	sport
+Wrestling	sport
+Karate	sport
+Judo	sport
+Chess	sport
+Cycling	sport
+Marathon	sport
+Skiing	sport
+Surfing	sport
+Horse Racing	sport
+Formula One	sport
+Kabaddi	sport
+Polo	sport
+Archery	sport
+Gymnastics	sport
+Snooker	sport
+Bowling	sport
+Harry Potter	character
+Spider-Man	character
+Superman	character
+Batman	character
+Wonder Woman	character
+Iron Man	character
+Captain America	character
+Hulk	character
+Thor	character
+The Joker	character
+Mickey Mouse	character
+Donald Duck	character
+Bugs Bunny	character
+Tom the Cat	character
+Jerry the Mouse	character
+SpongeBob SquarePants	character
+Pikachu	character
+Mario	character
+Sonic the Hedgehog	character
+Shrek	character
+Elsa	character
+Cinderella	character
+Snow White	character
+Simba	character
+Winnie the Pooh	character
+Doraemon	character
+Naruto	character
+Goku	character
+Sherlock Holmes	character
+Dracula	character
+Frankenstein's Monster	character
+Peter Pan	character
+Pinocchio	character
+Aladdin	character
+Darth Vader	character
+Yoda	character
+Gandalf	character
+Voldemort	character
+Hermione Granger	character
+Popeye	character
+Scooby-Doo	character
+Ainak Wala Jin	character
+Volcano	nature
+Glacier	nature
+Sun	nature
+Moon	nature
+Earth	nature
+Mars	nature
+Star	nature
+Rainbow	nature
+Lightning	nature
+Thunderstorm	nature
+Tornado	nature
+Hurricane	nature
+Earthquake	nature
+Tsunami	nature
+Snow	nature
+Rain	nature
+Cloud	nature
+Fog	nature
+Waterfall	nature
+Cave	nature
+Forest	nature
+Ocean Wave	nature
+Fire	nature
+Wind	nature
+Comet	nature
+Black Hole	nature
+Iceberg	nature
+Sand	nature
+Rock	nature
+Diamond	nature
+Gold	nature
+Lake	nature
+Island	nature

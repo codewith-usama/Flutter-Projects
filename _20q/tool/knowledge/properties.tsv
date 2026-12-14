@@ -1,0 +1,233 @@
+# key	question	scope (comma-separated categories, or "all")
+# Categories: animal plant place food object technology vehicle person sport character nature
+# Keys 1-106 keep the ids of lib/data/seed_knowledge.dart. Append new keys only at the end.
+living	Is it alive?	all
+animal	Is it an animal?	all
+plant	Is it a plant?	all
+place	Is it a place?	all
+food	Is it something people eat?	all
+object	Is it a physical object?	all
+technology	Is it a piece of technology?	all
+vehicle	Is it a vehicle?	all
+person	Is it a real person?	all
+sport	Is it a sport?	all
+character	Is it a fictional character?	all
+nature	Is it a natural feature or phenomenon?	all
+man_made	Is it made by humans?	all
+natural	Does it occur naturally?	all
+portable	Can one person normally carry it?	all
+larger_than_human	Is it normally larger than a person?	all
+mammal	Is it a mammal?	animal,character
+bird	Is it a bird?	animal,character
+fish	Is it a fish?	animal,food,character
+reptile	Is it a reptile?	animal,character
+insect	Is it an insect?	animal
+aquatic	Does it mainly live in water?	animal,plant,character
+can_fly	Can it normally fly?	animal,character
+four_legs	Does it normally have four legs?	animal,character,object
+domesticated	Is it commonly kept by people?	animal
+carnivore	Does it primarily eat meat?	animal
+herbivore	Does it primarily eat plants?	animal
+has_fur	Does it have fur?	animal,character
+has_feathers	Does it have feathers?	animal
+has_scales	Does it have scales?	animal
+wild	Is it mainly a wild animal?	animal
+big_cat	Is it part of the big cat family?	animal
+has_stripes	Does it have prominent stripes?	animal,object,character
+spotted	Does it have prominent spots?	animal,character
+eats_bamboo	Is bamboo a major part of its diet?	animal
+arctic	Is it strongly associated with the Arctic?	animal,place,nature
+marsupial	Is it a marsupial?	animal
+primate	Is it a primate?	animal
+long_neck	Does it have a notably long neck?	animal
+has_trunk	Does it have a trunk?	animal
+venomous	Is it venomous?	animal,plant
+nocturnal	Is it mainly active at night?	animal
+electronic	Does it contain electronics?	technology,vehicle,object
+requires_electricity	Does it require electricity to work?	technology,vehicle,object
+has_screen	Does it have a screen?	technology,vehicle,object
+communication	Is it commonly used for communication?	technology,object
+computing	Is computing one of its main purposes?	technology
+fits_pocket	Does it normally fit in a pocket?	technology,object,food
+keyboard	Does it normally have a physical keyboard?	technology
+wearable	Is it designed to be worn?	technology,object
+takes_photos	Is taking photos a main feature?	technology
+prints_paper	Does it print onto paper?	technology
+audio_device	Is it mainly used for audio?	technology,object
+has_wheels	Does it normally have wheels?	vehicle,object,technology
+motorized	Is it normally motor-powered?	vehicle,object,technology
+four_wheels	Does it normally have four wheels?	vehicle
+two_wheels	Does it normally have two wheels?	vehicle
+flies	Does it transport people through the air?	vehicle
+runs_on_rails	Does it run on rails?	vehicle
+water_transport	Does it travel primarily on water?	vehicle
+public_transport	Is it commonly used as public transport?	vehicle
+sweet	Is it usually sweet?	food
+savory	Is it usually savory?	food
+fruit	Is it a fruit?	food,plant
+vegetable	Is it a vegetable?	food,plant
+drink	Is it a drink?	food
+contains_meat	Does it commonly contain meat?	food
+served_hot	Is it commonly served hot?	food
+dairy	Is dairy a defining ingredient?	food
+baked	Is it normally baked?	food
+rice_based	Is rice a main ingredient?	food
+city	Is it a city?	place
+country	Is it a country?	place
+mountain	Is it a mountain?	place,nature
+river	Is it a river?	place,nature
+located_asia	Is it located in Asia?	place,nature
+located_europe	Is it located in Europe?	place,nature
+located_north_america	Is it in North America?	place,nature
+located_pakistan	Is it in Pakistan?	place,nature
+located_usa	Is it in the United States?	place,nature
+capital	Is it a national capital?	place
+coastal	Is it on or very near a coast?	place
+team_sport	Is it normally a team sport?	sport
+uses_ball	Is a ball central to the sport?	sport
+uses_racket	Is it played with a racket?	sport
+uses_bat	Is it played with a bat?	sport
+water_sport	Is it performed in water?	sport
+combat_sport	Is it a combat sport?	sport
+played_on_ice	Is it normally played on ice?	sport
+olympic	Is it an Olympic sport?	sport
+writer	Is this person best known for writing?	person
+scientist	Is this person best known for science?	person
+political_leader	Is this person known as a political leader?	person
+musician	Is this person best known for music?	person
+superhero	Is the character a superhero?	character
+magic	Is the character strongly associated with magic?	character
+used_in_kitchen	Is it normally used in a kitchen?	object,technology
+furniture	Is it furniture?	object
+tells_time	Is telling time its main purpose?	object,technology
+writes	Is it used to write or draw?	object,technology
+produces_light	Is producing light its main purpose?	object,technology
+tall_plant	Is it normally taller than a person?	plant
+flowering	Is it known for flowers?	plant
+desert	Is it strongly associated with deserts?	animal,plant,place,nature
+volcanic	Is it volcanic?	place,nature
+frozen	Is it mostly made of ice?	place,nature,food
+mainly_red	Is it usually red?	animal,plant,food,object,vehicle,technology,character
+mainly_green	Is it usually green?	animal,plant,food,object,vehicle,technology,character
+mainly_yellow	Is it usually yellow or golden?	animal,plant,food,object,vehicle,technology,character
+mainly_white	Is it usually white?	animal,plant,food,object,vehicle,technology,character
+mainly_black	Is it usually black?	animal,plant,food,object,vehicle,technology,character
+mainly_brown	Is it usually brown?	animal,plant,food,object,character
+round	Is it round?	plant,food,object,technology
+smaller_than_hand	Is it smaller than a human hand?	animal,plant,food,object,technology
+farm_animal	Is it commonly kept on farms?	animal
+pet	Is it commonly kept as a pet?	animal
+has_horns	Does it have horns or antlers?	animal
+has_hooves	Does it have hooves?	animal
+lays_eggs	Does it lay eggs?	animal
+can_swim	Can it swim well?	animal
+has_shell	Does it have a shell?	animal
+lives_in_trees	Does it spend much of its time in trees?	animal
+rodent	Is it a rodent?	animal
+canine	Is it in the dog family?	animal
+amphibian	Is it an amphibian?	animal
+dangerous_to_humans	Is it dangerous to humans?	animal,nature,plant
+native_africa	Is it native to Africa?	animal,plant
+native_asia	Is it native to Asia?	animal,plant
+native_australia	Is it native to Australia?	animal,plant
+native_americas	Is it native to the Americas?	animal,plant
+eaten_by_people	Do people commonly eat it or its products?	animal,plant
+tree	Is it a tree?	plant
+has_thorns	Does it have thorns or spines?	plant,animal
+fragrant	Is it known for its fragrance?	plant,food
+grows_on_trees	Does it grow on trees?	food,plant
+citrus	Is it a citrus fruit?	food,plant
+tropical	Is it associated with tropical climates?	animal,plant,food,place
+sour	Is it usually sour?	food
+spicy	Is it usually spicy?	food
+eaten_raw	Is it often eaten raw?	food
+dessert	Is it usually eaten as a dessert?	food
+breakfast	Is it commonly eaten at breakfast?	food
+fast_food	Is it considered fast food?	food
+eaten_with_hands	Is it usually eaten with your hands?	food
+bread_based	Is bread or dough a main part of it?	food
+has_gravy	Is it usually served in a sauce, curry or gravy?	food
+served_cold	Is it usually served cold?	food
+caffeine	Does it contain caffeine?	food
+snack	Is it usually eaten as a snack?	food
+from_south_asia	Does it come from South Asia?	food,person,character,sport
+from_east_asia	Does it come from East Asia?	food,person,character,sport
+from_europe	Does it come from Europe?	food,person,character,sport
+from_north_america	Does it come from North America?	food,person,character,sport
+from_middle_east	Does it come from the Middle East?	food,person
+island	Is it an island or on an island?	place,nature
+building	Is it a building or monument?	place
+religious_site	Is it a place of worship?	place
+located_africa	Is it located in Africa?	place,nature
+located_south_america	Is it located in South America?	place,nature
+located_oceania	Is it located in Australia or Oceania?	place,nature
+located_middle_east	Is it located in the Middle East?	place,nature
+huge_population	Do more than 10 million people live there?	place
+english_speaking	Is English the main language there?	place
+tourist_landmark	Is it a famous tourist landmark?	place,nature
+body_of_water	Is it a sea, lake or ocean?	place,nature
+hot_climate	Is it usually hot there?	place
+made_of_wood	Is it usually made of wood?	object,vehicle
+made_of_metal	Is it usually made mostly of metal?	object,vehicle,technology
+made_of_plastic	Is it usually made mostly of plastic?	object,technology
+made_of_fabric	Is it made of fabric?	object
+made_of_glass	Is it usually made mostly of glass?	object
+sharp	Is it sharp?	object
+used_for_cleaning	Is it used for cleaning?	object,technology
+used_in_bathroom	Is it usually found in a bathroom?	object,technology
+used_at_school	Is it commonly used at school or in an office?	object,technology
+tool	Is it a tool?	object
+container	Is it used to hold or store things?	object
+musical_instrument	Is it a musical instrument?	object
+toy	Is it a toy or used for playing games?	object
+clothing	Is it clothing or a fashion accessory?	object
+has_handle	Does it have a handle?	object,technology
+found_in_bedroom	Is it usually found in a bedroom?	object,technology
+used_outdoors	Is it mainly used outdoors?	object,vehicle,technology,sport
+sit_or_lie_on	Do people sit or lie on it?	object,vehicle
+battery_powered	Does it usually run on batteries?	technology,object,vehicle
+connects_internet	Does it usually connect to the internet?	technology
+household_appliance	Is it a household appliance?	technology
+heats_or_cools	Is it used to heat or cool things?	technology,object
+entertainment	Is it mainly used for entertainment?	technology,object
+invented_after_1990	Was it invented after 1990?	technology,vehicle,object
+has_buttons	Does it have buttons?	technology,object
+carries_cargo	Is it mainly used to carry goods?	vehicle
+military	Is it mainly used by the military?	vehicle
+emergency_service	Is it used by emergency services?	vehicle
+human_powered	Is it powered by people?	vehicle
+carries_many_people	Can it carry more than 10 people?	vehicle
+needs_license	Do you need a license to drive it?	vehicle
+goes_to_space	Does it go into space?	vehicle
+very_fast	Can it go faster than 200 km/h?	vehicle,animal
+female	Is this person or character female?	person,character
+athlete	Is this person best known for sports?	person
+actor	Is this person best known for acting?	person
+born_before_1900	Was this person born before 1900?	person
+religious_figure	Is this person known as a religious figure?	person
+inventor	Is this person known as an inventor?	person
+artist	Is this person best known for painting or art?	person
+business	Is this person best known for business?	person
+royalty	Is this person royalty?	person
+from_pakistan	Is this person from Pakistan?	person
+uses_net	Is a net used in it?	sport
+uses_goal	Do players score by getting something into a goal?	sport
+involves_running	Does it mainly involve running?	sport
+involves_riding	Does it involve riding a vehicle or animal?	sport
+popular_south_asia	Is it very popular in South Asia?	sport
+popular_usa	Is it very popular in the United States?	sport
+mind_sport	Is it mainly a game of the mind?	sport
+played_indoors	Is it usually played indoors?	sport
+animated	Is the character from a cartoon or animated film?	character
+from_book	Did the character first appear in a book?	character
+from_video_game	Is the character from a video game?	character
+from_comics	Is the character from comic books?	character
+villain	Is the character a villain?	character
+animal_character	Is the character an animal?	character
+human_character	Is the character human?	character
+princess	Is the character a princess or queen?	character
+weather	Is it a type of weather?	nature
+in_sky	Is it found in the sky or in space?	nature
+celestial	Is it a star, planet or moon?	nature
+made_of_water	Is it made mostly of water?	nature
+very_hot	Is it extremely hot?	nature

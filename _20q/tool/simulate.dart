@@ -1,13 +1,15 @@
-import 'package:_20q/data/seed_knowledge.dart';
 import 'package:_20q/tools/simulator.dart';
+
+import 'src/bundle_loader.dart';
 
 // ignore_for_file: avoid_print
 
 void main(List<String> arguments) {
+  final knowledge = loadBundle(arguments);
   final noise = arguments.contains('--noisy') ? 0.05 : 0.0;
   final report = EngineSimulator(
-    entities: SeedKnowledge.entities,
-    properties: SeedKnowledge.properties,
+    entities: knowledge.entities,
+    properties: knowledge.properties,
   ).runAll(noiseRate: noise);
 
   print('20Q simulation${noise > 0 ? ' (5% adjacent-answer noise)' : ''}');

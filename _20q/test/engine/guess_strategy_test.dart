@@ -46,4 +46,28 @@ void main() {
       isFalse,
     );
   });
+
+  test('confidence bar relaxes as turns run out', () {
+    const candidates = [
+      Candidate(entity: entity, probability: 0.6),
+      Candidate(entity: other, probability: 0.25),
+    ];
+    expect(strategy.shouldGuess(candidates, turn: 2), isFalse);
+    expect(strategy.shouldGuess(candidates, turn: 16), isTrue);
+  });
+
+  test('speculative guess when no question is informative', () {
+    const candidates = [
+      Candidate(entity: entity, probability: 0.55),
+      Candidate(entity: other, probability: 0.3),
+    ];
+    expect(
+      strategy.shouldGuess(candidates, turn: 3, bestInformationGain: 1.2),
+      isFalse,
+    );
+    expect(
+      strategy.shouldGuess(candidates, turn: 3, bestInformationGain: 0.2),
+      isTrue,
+    );
+  });
 }

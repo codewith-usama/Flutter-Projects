@@ -1,11 +1,17 @@
 import 'package:_20q/app/app.dart';
 import 'package:_20q/core/database/app_database.dart';
+import 'package:_20q/data/knowledge_bundle.dart';
 import 'package:_20q/engine/models.dart';
+import 'package:_20q/features/ai/presentation/ai_providers.dart';
+import 'package:_20q/features/feedback/game_feedback.dart';
+import 'package:_20q/features/feedback/sound_player.dart';
 import 'package:_20q/features/game/presentation/providers/game_controller.dart';
 import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+import '../helpers/fake_llm.dart';
 
 void main() {
   testWidgets('home starts a game and an answer advances the counter', (
@@ -15,7 +21,14 @@ void main() {
     addTearDown(database.close);
     await tester.pumpWidget(
       ProviderScope(
-        overrides: [databaseProvider.overrideWithValue(database)],
+        overrides: [
+          databaseProvider.overrideWithValue(database),
+          knowledgeBundleProvider.overrideWith(
+            (ref) async => KnowledgeBundle.seed(),
+          ),
+          localLlmProvider.overrideWithValue(FakeLlm.absent()),
+          soundPlayerProvider.overrideWithValue(const SilentSoundPlayer()),
+        ],
         child: const TwentyQApp(),
       ),
     );
@@ -23,14 +36,15 @@ void main() {
 
     expect(find.text('START GAME'), findsOneWidget);
     await tester.tap(find.text('START GAME'));
+    await tester.pump(const Duration(seconds: 1));
     await tester.pumpAndSettle();
 
-    expect(find.text('TURN 1'), findsOneWidget);
+    expect(find.text('QUESTION 1'), findsOneWidget);
     expect(find.text('YES'), findsOneWidget);
     await tester.tap(find.text('YES'));
     await tester.pumpAndSettle();
 
-    expect(find.text('TURN 2'), findsOneWidget);
+    expect(find.text('QUESTION 2'), findsOneWidget);
     expect(find.byType(LinearProgressIndicator), findsOneWidget);
 
     final container = ProviderScope.containerOf(
@@ -62,8 +76,10 @@ void main() {
       }
       await tester.pumpAndSettle();
     }
-    expect(find.text('I got it!'), findsOneWidget);
+    expect(find.text('I READ YOUR MIND!'), findsOneWidget);
 
+    await tester.ensureVisible(find.text('PLAY AGAIN'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('PLAY AGAIN'));
     await tester.pumpAndSettle();
     final secondTarget = container
@@ -105,8 +121,21 @@ void main() {
     }
     expect(find.text('You got me.'), findsOneWidget);
     await tester.enterText(find.byType(TextField), 'A mystery concept');
-    await tester.tap(find.text('SUBMIT'));
+    await tester.ensureVisible(find.text('TEACH ME'));
     await tester.pumpAndSettle();
-    expect(find.text('Thanks — you got me.'), findsOneWidget);
+    await tester.tap(find.text('TEACH ME'));
+    await tester.pumpAndSettle();
+    expect(find.text('HELP ME REMEMBER A MYSTERY CONCEPT'), findsOneWidget);
+    await tester.ensureVisible(find.text('YES'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('YES'));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('SKIP'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('SKIP'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Thanks — you got me.'), findsOneWidget);
+    expect(find.text('YOU WIN!'), findsOneWidget);
+    expect(find.text('SHARE RESULT'), findsOneWidget);
   });
 }

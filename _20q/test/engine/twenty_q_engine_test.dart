@@ -1,3 +1,6 @@
+import 'dart:math' as math;
+
+import 'package:_20q/data/seed_knowledge.dart';
 import 'package:_20q/engine/engine_config.dart';
 import 'package:_20q/engine/models.dart';
 import 'package:_20q/engine/twenty_q_engine.dart';
@@ -59,5 +62,20 @@ void main() {
     );
     expect(lost, isA<GameLost>());
     expect(engine.session.status, GameStatus.lost);
+  });
+
+  test('opening question varies between games but is seedable', () {
+    String opening(int seed) =>
+        (TwentyQEngine(
+                  entities: SeedKnowledge.entities,
+                  properties: SeedKnowledge.properties,
+                  random: math.Random(seed),
+                ).startGame(id: 'v')
+                as AskQuestion)
+            .property
+            .key;
+    final openings = {for (var seed = 0; seed < 20; seed++) opening(seed)};
+    expect(openings.length, greaterThan(1));
+    expect(opening(3), opening(3));
   });
 }

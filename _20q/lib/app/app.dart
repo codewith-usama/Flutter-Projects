@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import 'router.dart';
 
@@ -22,6 +23,12 @@ class TwentyQApp extends StatelessWidget {
           surface: const Color(0xFFFFFBF2),
         ),
         scaffoldBackgroundColor: const Color(0xFFF5EFE3),
+        appBarTheme: const AppBarTheme(
+          backgroundColor: Colors.transparent,
+          surfaceTintColor: Colors.transparent,
+          // Dark status bar icons on the light background.
+          systemOverlayStyle: SystemUiOverlayStyle.dark,
+        ),
         textTheme: const TextTheme(
           displayLarge: TextStyle(
             fontWeight: FontWeight.w900,
